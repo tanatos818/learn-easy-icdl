@@ -1,0 +1,107 @@
+<!DOCTYPE HTML>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="utf-8">
+<title>پنل کاربر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+font-family:tahoma;
+background:#0f172a;
+color:white;
+}
+
+nav{
+background:#1e293b;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+
+.box{
+background:#1e293b;
+margin:20px auto;
+padding:20px;
+border-radius:12px;
+max-width:800px;
+}
+
+h2,h3{color:white;}
+
+.info p{
+color:#94a3b8;
+}
+
+.badge{
+display:inline-block;
+padding:5px 10px;
+background:#3b82f6;
+border-radius:8px;
+margin:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">خانه</a>
+<a href="user-panel.html">پنل کاربر</a>
+<a href="login.html">خروج</a>
+</nav>
+
+<div class="box">
+<h2>👤 اطلاعات کاربر</h2>
+<div class="info">
+<p>نام: <span id="name"></span></p>
+<p>ایمیل: <span id="email"></span></p>
+</div>
+</div>
+
+<div class="box">
+<h2>📊 پیشرفت آموزش</h2>
+<p id="progress"></p>
+</div>
+
+<div class="box">
+<h2>🏆 مدال‌ها</h2>
+<div id="badges"></div>
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("user"));
+let progress = JSON.parse(localStorage.getItem("progress")) || {};
+
+if(!user){
+window.location.href="login.html";
+}
+
+document.getElementById("name").innerText = user.name;
+document.getElementById("email").innerText = user.email;
+
+let done = Object.keys(progress).length;
+let total = 7;
+
+document.getElementById("progress").innerText =
+done + " / " + total + " درس کامل شده";
+
+/* BADGES */
+let badgeBox = document.getElementById("badges");
+
+if(done >= 1) badgeBox.innerHTML += "<span class='badge'>شروع کننده</span>";
+if(done >= 3) badgeBox.innerHTML += "<span class='badge'>در حال پیشرفت</span>";
+if(done >= 5) badgeBox.innerHTML += "<span class='badge'>نیمه حرفه‌ای</span>";
+if(done == 7) badgeBox.innerHTML += "<span class='badge'>استاد ICDL</span>";
+</script>
+
+</body>
+</html>

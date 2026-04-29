@@ -1,0 +1,353 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+<meta charset="utf-8">
+<title>ICDL Learning Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+color:white;
+overflow-x:hidden;
+background:
+radial-gradient(circle at 20% 10%,#1e293b 0%,transparent 40%),
+radial-gradient(circle at 80% 90%,#0f172a 0%,transparent 45%),
+linear-gradient(135deg,#0f172a,#111827);
+}
+
+body::before{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#3b82f6,transparent 60%);
+filter:blur(120px);
+top:-200px;
+left:-200px;
+opacity:0.25;
+border-radius:50%;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:450px;
+height:450px;
+background:radial-gradient(circle,#22c55e,transparent 60%);
+filter:blur(120px);
+bottom:-200px;
+right:-200px;
+opacity:0.2;
+border-radius:50%;
+}
+
+nav{
+background:rgba(15,23,42,0.6);
+backdrop-filter:blur(16px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 30px;
+position:sticky;
+top:0;
+z-index:10;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav b{
+letter-spacing:1px;
+font-size:14px;
+}
+
+nav a{
+color:#cbd5e1;
+text-decoration:none;
+margin:0 12px;
+font-size:14px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#3b82f6;
+transform:translateY(-2px);
+}
+
+.header{
+text-align:center;
+padding:80px 20px 50px;
+}
+
+.header h1{
+font-size:52px;
+margin:0;
+background:linear-gradient(90deg,#3b82f6,#22c55e);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.header p{
+color:#94a3b8;
+margin-top:12px;
+font-size:16px;
+}
+
+.section{
+max-width:1150px;
+margin:auto;
+padding:20px;
+}
+
+.box{
+background:rgba(30,41,59,0.55);
+backdrop-filter:blur(14px);
+padding:24px;
+border-radius:20px;
+margin-top:20px;
+border:1px solid rgba(255,255,255,0.06);
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.box h2{
+margin-bottom:8px;
+}
+
+.box p{
+color:#cbd5e1;
+line-height:1.6;
+}
+
+.courses{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+}
+
+.card{
+background:rgba(15,23,42,0.65);
+padding:20px;
+border-radius:18px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.07);
+transition:0.35s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#3b82f6;
+box-shadow:0 25px 60px rgba(0,0,0,0.5);
+}
+
+.card h3{
+margin:0;
+font-size:18px;
+}
+
+.card p{
+font-size:12px;
+color:#94a3b8;
+margin-top:6px;
+}
+
+.card a{
+display:block;
+margin-top:14px;
+padding:11px;
+border-radius:12px;
+background:linear-gradient(135deg,#3b82f6,#2563eb);
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+#percent{
+color:#22c55e;
+font-weight:600;
+font-size:18px;
+}
+
+#panel div{
+margin:8px;
+padding:12px;
+background:rgba(15,23,42,0.5);
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#94a3b8;
+background:rgba(15,23,42,0.6);
+margin-top:50px;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<div><b>ICDL Learning Platform</b></div>
+<div>
+<a href="#">Home</a>
+<a href="#courses">Courses</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<div class="header">
+<h1>Learn Skills That Matter</h1>
+<p>Structured ICDL training designed for real-world computer skills</p>
+</div>
+
+<div class="section" id="dashboard">
+
+<div class="box">
+<h2>Welcome back <span id="user"></span> 👋</h2>
+<p>Continue your journey and unlock new skills step by step.</p>
+</div>
+
+<div class="box">
+<h3>Learning Progress</h3>
+<canvas id="chart" width="180" height="180"></canvas>
+<p id="percent"></p>
+</div>
+
+<div class="box">
+<h3>Your Learning Path</h3>
+<div id="panel"></div>
+</div>
+
+</div>
+
+<div class="section" id="courses">
+
+<h2>Courses</h2>
+
+<div class="courses">
+
+<div class="card">
+<h3>IT Basics</h3>
+<p>Computer fundamentals</p>
+<a href="courses/it.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>Word</h3>
+<p>Documents & formatting</p>
+<a href="courses/word.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>Excel</h3>
+<p>Data & formulas</p>
+<a href="courses/excel.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>PowerPoint</h3>
+<p>Presentations</p>
+<a href="courses/powerpoint.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>Access</h3>
+<p>Database systems</p>
+<a href="courses/access.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>Internet</h3>
+<p>Web & browsing</p>
+<a href="courses/internet.html">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>Outlook</h3>
+<p>Email & communication</p>
+<a href="courses/outlook.html">Start Learning</a>
+</div>
+
+</div>
+</div>
+
+<div class="section" id="about">
+
+<div class="box">
+<h2>About This Platform</h2>
+<p>
+A structured learning system designed to make ICDL simple, practical, and career-focused. <br>
+<b>Created by Shahpor Hussaini</b>
+</p>
+</div>
+
+<div class="box">
+<h2>Our Mission</h2>
+<p>
+To turn beginners into confident computer users with step-by-step learning.
+</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 ICDL Learning Platform | Designed & Developed by <b>Shahpor Hussaini</b>
+</footer>
+
+<script>
+document.getElementById("user").innerText =
+(JSON.parse(localStorage.getItem("user") || "{}").name) || "Guest";
+
+let progress = JSON.parse(localStorage.getItem("progress")) || {};
+let done = Object.keys(progress).length;
+let total = 7;
+
+document.getElementById("percent").innerText =
+Math.round((done/total)*100) + "% completed";
+
+let ctx = document.getElementById("chart").getContext("2d");
+
+ctx.beginPath();
+ctx.arc(90,90,70,0,2*Math.PI);
+ctx.strokeStyle="#334155";
+ctx.lineWidth=15;
+ctx.stroke();
+
+ctx.beginPath();
+ctx.arc(90,90,70,-Math.PI/2,(2*Math.PI)*(done/total)-Math.PI/2);
+ctx.strokeStyle="#3b82f6";
+ctx.lineWidth=15;
+ctx.stroke();
+
+const order=["it","word","excel","powerpoint","access","internet","outlook"];
+
+let panel=document.getElementById("panel");
+panel.innerHTML="";
+
+order.forEach((c)=>{
+
+let status = progress[c] ? "Completed ✔" : "Available 📘";
+
+panel.innerHTML+=`
+<div><b>${c.toUpperCase()}</b> — ${status}</div>
+`;
+});
+
+let user = localStorage.getItem("user");
+
+if(!user){
+window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

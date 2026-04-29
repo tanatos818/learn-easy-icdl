@@ -1,0 +1,158 @@
+<!DOCTYPE HTML>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="utf-8">
+<title>ثبت نام</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+color:#e2e8f0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+/* BACKGROUND RETURNED */
+background:
+radial-gradient(circle at 20% 10%, #1e293b 0%, transparent 40%),
+radial-gradient(circle at 80% 90%, #0f172a 0%, transparent 45%),
+linear-gradient(135deg,#0f172a,#111827);
+}
+
+/* glowing orbs */
+body::before{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#3b82f6,transparent 60%);
+filter:blur(120px);
+top:-200px;
+left:-200px;
+opacity:0.25;
+border-radius:50%;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:450px;
+height:450px;
+background:radial-gradient(circle,#22c55e,transparent 60%);
+filter:blur(120px);
+bottom:-200px;
+right:-200px;
+opacity:0.2;
+border-radius:50%;
+}
+
+/* CARD */
+.box{
+background:rgba(30,41,59,0.6);
+backdrop-filter:blur(16px);
+padding:35px;
+border-radius:18px;
+width:340px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 25px 70px rgba(0,0,0,0.5);
+z-index:2;
+}
+
+h2{
+margin-bottom:18px;
+color:white;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+outline:none;
+background:#0f172a;
+color:white;
+}
+
+input::placeholder{
+color:#94a3b8;
+}
+
+button{
+margin-top:18px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#3b82f6,#2563eb);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+a{
+color:#60a5fa;
+text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>ثبت نام کاربر</h2>
+
+<input type="text" id="name" placeholder="نام کامل">
+<input type="email" id="email" placeholder="ایمیل">
+<input type="password" id="password" placeholder="رمز عبور">
+
+<button onclick="register()">ثبت نام</button>
+
+<p style="margin-top:15px;">حساب دارید؟ <a href="login.html">ورود</a></p>
+
+</div>
+
+<script>
+function register(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(!name||!email||!password){
+alert("تمام فیلدها را پر کنید");
+return;
+}
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let exists=users.find(u=>u.email===email);
+if(exists){
+alert("این ایمیل قبلاً ثبت شده");
+return;
+}
+
+users.push({name,email,password});
+localStorage.setItem("users",JSON.stringify(users));
+
+alert("ثبت نام موفق ✔");
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

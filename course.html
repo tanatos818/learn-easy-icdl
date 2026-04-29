@@ -1,0 +1,99 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+<meta charset="utf-8">
+<title>Course</title>
+
+<style>
+body{
+font-family:Poppins;
+background:#0f172a;
+color:white;
+margin:0;
+}
+
+.container{max-width:900px;margin:auto;padding:40px;}
+
+.box{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+margin-top:20px;
+}
+
+video{width:100%;border-radius:10px;}
+
+a,button{
+padding:10px 15px;
+background:#3b82f6;
+color:white;
+border:none;
+border-radius:8px;
+text-decoration:none;
+display:inline-block;
+margin:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title"></h1>
+
+<div class="box">
+<video controls id="video"></video>
+</div>
+
+<div class="box">
+<a id="pdf" target="_blank">Open PDF</a>
+</div>
+
+<div class="box">
+<button onclick="done()">Mark as Completed ✔</button>
+</div>
+
+<div class="box">
+<a id="prev">← Prev</a>
+<a id="next">Next →</a>
+</div>
+
+</div>
+
+<script>
+const data = {
+it:{title:"IT",video:"assets/videos/it.mp4",pdf:"assets/pdf/it.pdf",next:"word"},
+word:{title:"Word",video:"assets/videos/word.mp4",pdf:"assets/pdf/word.pdf",prev:"it",next:"excel"},
+excel:{title:"Excel",video:"assets/videos/excel.mp4",pdf:"assets/pdf/excel.pdf",prev:"word",next:"powerpoint"},
+powerpoint:{title:"PowerPoint",video:"assets/videos/powerpoint.mp4",pdf:"assets/pdf/powerpoint.pdf",prev:"excel",next:"access"},
+access:{title:"Access",video:"assets/videos/access.mp4",pdf:"assets/pdf/access.pdf",prev:"powerpoint",next:"internet"},
+internet:{title:"Internet",video:"assets/videos/internet.mp4",pdf:"assets/pdf/internet.pdf",prev:"access",next:"outlook"},
+outlook:{title:"Outlook",video:"assets/videos/outlook.mp4",pdf:"assets/pdf/outlook.pdf",prev:"internet"}
+};
+
+const c = new URLSearchParams(window.location.search).get("c");
+
+document.getElementById("title").innerText = data[c].title;
+
+document.getElementById("video").innerHTML =
+`<source src="${data[c].video}">`;
+
+document.getElementById("pdf").href = data[c].pdf;
+
+document.getElementById("prev").href = "course.html?c=" + data[c].prev;
+document.getElementById("next").href = "course.html?c=" + data[c].next;
+
+let progress = JSON.parse(localStorage.getItem("progress")) || {};
+
+function done(){
+progress[c]=true;
+localStorage.setItem("progress",JSON.stringify(progress));
+alert("Completed ✔");
+}
+</script>
+
+</body>
+</html>
