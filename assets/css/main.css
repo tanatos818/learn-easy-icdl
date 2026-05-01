@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --primary: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HEADER */
+#header {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 15px 30px;
+}
+
+#header .logo strong {
+  color: var(--primary);
+}
+
+#header .logo span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* HERO SECTION */
+#banner {
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+  padding: 120px 20px;
+  text-align: center;
+}
+
+#banner h1 {
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+#banner p {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* BUTTON */
+.button {
+  background: var(--primary);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: #2563eb;
+}
+
+/* COURSES GRID */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 60px 40px;
+}
+
+/* COURSE CARD */
+.tiles article {
+  background: var(--card);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.tiles article:hover {
+  transform: translateY(-10px);
+}
+
+.tiles .image img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* CARD TEXT */
+header.major {
+  padding: 15px;
+}
+
+header.major h3 a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+header.major p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* ABOUT */
+#two {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+#two h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#two p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: auto;
+}
+
+/* CONTACT */
+#contact {
+  padding: 60px 40px;
+}
+
+#contact h2 {
+  margin-bottom: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* FOOTER */
+#footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  border-top: 1px solid #1e293b;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #banner h1 {
+    font-size: 32px;
+  }
+
+  .tiles {
+    padding: 30px 15px;
+  }
+}
